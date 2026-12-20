@@ -1,0 +1,247 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: transparent;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  user-select: none;
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 12, 10, 0.72);
+  backdrop-filter: blur(4px);
+  transition: opacity 0.15s ease;
+}
+
+.overlay.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.board {
+  width: min(1160px, 94vw);
+  height: min(620px, 84vh);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: rgba(14, 18, 16, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 20px;
+}
+
+.panel-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.title-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  letter-spacing: -0.01em;
+}
+
+.brand {
+  color: #22c55e;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.title {
+  color: #f4f4f5;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.accent-line {
+  width: 100%;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #22c55e 0%, rgba(34, 197, 94, 0.15) 60%, transparent 100%);
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.weight-pill {
+  padding: 6px 10px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #e4e4e7;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.weight-track {
+  flex: 1;
+  height: 10px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.weight-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 999px;
+  background: #22c55e;
+  transition: width 0.2s ease;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.amount-input,
+.search-input {
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.05);
+  color: #f4f4f5;
+  font-family: inherit;
+  font-size: 12.5px;
+  outline: none;
+  padding: 0 10px;
+}
+
+.amount-input {
+  width: 72px;
+  text-align: center;
+  font-weight: 600;
+}
+
+.search-input {
+  width: 150px;
+}
+
+.amount-input:focus,
+.search-input:focus {
+  border-color: #22c55e;
+}
+
+.grid {
+  flex: 1;
+  overflow-y: auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(112px, 1fr));
+  grid-auto-rows: 128px;
+  gap: 10px;
+  padding-right: 4px;
+}
+
+.slot {
+  position: relative;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px;
+  cursor: context-menu;
+  transition: border-color 0.14s ease, background 0.14s ease, transform 0.1s ease;
+}
+
+.slot:hover {
+  background: rgba(34, 197, 94, 0.1);
+  border-color: rgba(34, 197, 94, 0.55);
+  transform: translateY(-1px);
+}
+
+.slot-count {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #86efac;
+  background: rgba(34, 197, 94, 0.14);
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.slot-icon {
+  font-size: 32px;
+  line-height: 1;
+}
+
+.slot-label {
+  color: #f4f4f5;
+  font-size: 12px;
+  font-weight: 500;
+  text-align: center;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 100%;
+}
+
+.empty-msg {
+  grid-column: 1 / -1;
+  color: #71717a;
+  font-size: 13px;
+  text-align: center;
+  margin-top: 32px;
+}
+
+/* Right-click context menu */
+.ctx-menu {
+  position: fixed;
+  z-index: 100;
+  min-width: 120px;
+  padding: 5px;
+  border-radius: 9px;
+  background: rgba(16, 22, 18, 0.96);
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+.ctx-menu.hidden {
+  display: none;
+}
+
+.ctx-btn {
+  width: 100%;
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: #f4f4f5;
+  font-family: inherit;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+
+.ctx-btn:hover {
+  background: #22c55e;
+  color: #052e16;
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Elvo-Script Inventory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="overlay" class="overlay hidden">
+    <div class="board">
+      <!-- LEFT: Player Inventory -->
+      <section class="panel">
+        <header class="panel-head">
+          <div class="title-wrap">
+            <span class="brand">Elvo-Script</span>
+            <span class="title">Your Inventory</span>
+          </div>
+          <div class="accent-line"></div>
+        </header>
+
+        <div class="toolbar">
+          <div class="weight-pill" id="inv-weight">0 / 24</div>
+          <div class="weight-track">
+            <div class="weight-fill" id="inv-bar"></div>
+          </div>
+          <input type="number" id="drop-amount" class="amount-input" min="1" value="1" title="Drop amount" />
+          <input type="text" id="inv-search" class="search-input" placeholder="Search..." />
+        </div>
+
+        <div id="inv-grid" class="grid"></div>
+      </section>
+
+      <!-- RIGHT: On the Ground -->
+      <section class="panel">
+        <header class="panel-head">
+          <div class="title-wrap">
+            <span class="title">On the Ground:</span>
+          </div>
+          <div class="accent-line"></div>
+        </header>
+
+        <div class="toolbar">
+          <div class="weight-pill" id="ground-count">0 items</div>
+          <div class="spacer"></div>
+          <input type="text" id="ground-search" class="search-input" placeholder="Search..." />
+        </div>
+
+        <div id="ground-grid" class="grid"></div>
+      </section>
+    </div>
+  </div>
+
+  <!-- Right-click context menu -->
+  <div id="ctx-menu" class="ctx-menu hidden">
+    <button id="ctx-action" class="ctx-btn">Drop</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
