@@ -43,15 +43,21 @@ RegisterNUICallback('close', function(_, cb)
 end)
 
 RegisterNUICallback('drop', function(data, cb)
-    if data and data.name and data.amount then
-        TriggerServerEvent('elvo-inventory:drop', data.name, tonumber(data.amount) or 1)
+    if type(data) == 'table' and type(data.name) == 'string' then
+        local amt = math.floor(tonumber(data.amount) or 0)
+        if amt > 0 then
+            TriggerServerEvent('elvo-inventory:drop', data.name, amt)
+        end
     end
     cb('ok')
 end)
 
 RegisterNUICallback('pickup', function(data, cb)
-    if data and data.id then
-        TriggerServerEvent('elvo-inventory:pickup', tonumber(data.id))
+    if type(data) == 'table' then
+        local id = math.floor(tonumber(data.id) or 0)
+        if id > 0 then
+            TriggerServerEvent('elvo-inventory:pickup', id)
+        end
     end
     cb('ok')
 end)
