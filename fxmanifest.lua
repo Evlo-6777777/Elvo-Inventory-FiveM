@@ -1,18 +1,32 @@
 fx_version 'cerulean'
 game 'gta5'
+lua54 'yes'
 
 author 'Elvo-Script'
-description 'Minimal standalone inventory with ground drops'
-version '1.0.0'
+description 'Standalone inventory with ground drops and oxmysql persistence'
+version '1.1.0'
 
 ui_page 'html/index.html'
 
-shared_script 'config.lua'
-client_script 'client.lua'
-server_script 'server.lua'
+shared_scripts {
+    'config.lua'
+}
+
+client_scripts {
+    'client.lua'
+}
+
+server_scripts {
+    '@oxmysql/lib/MySQL.lua',
+    'server.lua'
+}
 
 files {
     'html/index.html',
     'html/style.css',
     'html/app.js'
+}
+
+dependencies {
+    'oxmysql'
 }
