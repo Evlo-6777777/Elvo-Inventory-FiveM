@@ -42,9 +42,9 @@ function openCtx(x, y, mode, payload) {
 }
 
 function renderGrid(el, list, mode, query) {
-  el.innerHTML = '';
+  el.replaceChildren();
   const q = (query || '').trim().toLowerCase();
-  const filtered = list.filter((it) => it.label.toLowerCase().includes(q));
+  const filtered = list.filter((it) => String(it.label || '').toLowerCase().includes(q));
 
   if (filtered.length === 0) {
     const empty = document.createElement('div');
@@ -58,11 +58,19 @@ function renderGrid(el, list, mode, query) {
     const card = document.createElement('div');
     card.className = 'slot';
 
-    card.innerHTML = `
-      <span class="slot-count">${item.count}</span>
-      <div class="slot-icon">${item.icon || '📦'}</div>
-      <div class="slot-label">${item.label}</div>
-    `;
+    const countEl = document.createElement('span');
+    countEl.className = 'slot-count';
+    countEl.textContent = String(item.count);
+
+    const iconEl = document.createElement('div');
+    iconEl.className = 'slot-icon';
+    iconEl.textContent = item.icon || '📦';
+
+    const labelEl = document.createElement('div');
+    labelEl.className = 'slot-label';
+    labelEl.textContent = item.label || item.name;
+
+    card.append(countEl, iconEl, labelEl);
 
     card.addEventListener('contextmenu', (e) => {
       e.preventDefault();
@@ -87,7 +95,8 @@ ctxAction.addEventListener('click', () => {
   if (!activeCtx) return;
 
   if (activeCtx.mode === 'drop') {
-    const amt = Math.max(1, parseInt(dropAmount.value, 10) || 1);
+    const raw = parseInt(dropAmount.value, 10);
+    const amt = Number.isFinite(raw) && raw > 0 ? raw : 1;
     post('drop', { name: activeCtx.payload.name, amount: amt });
   } else {
     post('pickup', { id: activeCtx.payload.id });
