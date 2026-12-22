@@ -6,8 +6,8 @@ InvCfg.DropRadius = 2.5
 InvCfg.PickupRadius = 3.0
 InvCfg.DefaultDropAmount = 1
 InvCfg.MaxDropAmount = 500
-InvCfg.RequestCooldown = 300 -- ms zwischen Aktionen pro Spieler
-InvCfg.SaveInterval = 120000 -- alle 2 Minuten automatisch sichern
+InvCfg.RequestCooldown = 300 
+InvCfg.SaveInterval = 120000 
 InvCfg.AllowDrop = true
 InvCfg.Debug = false
 
